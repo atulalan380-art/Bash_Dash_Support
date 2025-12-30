@@ -1,67 +1,206 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>Bash Dash - Support</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<style>
-body {
-    font-family: Arial, sans-serif;
-    max-width: 800px;
-    margin: auto;
-    padding: 20px;
-    line-height: 1.6;
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bash Dash - Support</title>
+  <style>
+  
+:root{
+  --bg:#0b0b0b;
+  --card:#ffffff;
+  --ink:#000000;
+  --muted:#2b2b2b;
 }
-h1, h2 {
-    color: #000;
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:#ffffff;
+  font-family: ui-rounded, "Arial Rounded MT Bold", "Trebuchet MS", Arial, sans-serif;
+  line-height:1.6;
 }
-</style>
+.wrap{
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 28px 18px 56px;
+}
+header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:18px;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+.badge{
+  width:54px;
+  height:54px;
+  border-radius:18px;
+  background:var(--card);
+  position:relative;
+  flex:0 0 auto;
+  box-shadow: 0 10px 24px rgba(0,0,0,.35);
+}
+/* simple hand-drawn-ish blob */
+.badge:before{
+  content:"";
+  position:absolute;
+  inset:12px 10px 14px 10px;
+  background:#fff;
+  border:4px solid #000;
+  border-radius: 26px 22px 30px 18px;
+  transform: rotate(-6deg);
+}
+.badge:after{
+  content:"";
+  position:absolute;
+  width:18px;
+  height:6px;
+  left:50%;
+  top:50%;
+  transform: translate(-50%,-10%) rotate(-6deg);
+  border:4px solid #000;
+  border-left:0;
+  border-right:0;
+  border-top:0;
+  border-radius: 0 0 10px 10px;
+}
+h1{
+  margin:0;
+  font-size: 34px;
+  letter-spacing: .5px;
+}
+nav a{
+  color:#fff;
+  text-decoration:none;
+  padding:10px 12px;
+  border-radius:14px;
+  border:2px solid rgba(255,255,255,.22);
+}
+nav a:hover{border-color: rgba(255,255,255,.55);}
+.card{
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 26px;
+  padding: 18px 18px;
+  margin-top: 14px;
+  position: relative;
+  box-shadow: 0 14px 34px rgba(0,0,0,.35);
+}
+/* sketchy border vibe */
+.card:before{
+  content:"";
+  position:absolute;
+  inset:-3px;
+  border:3px solid #000;
+  border-radius: 30px;
+  pointer-events:none;
+  transform: rotate(-.25deg);
+}
+.card h2{
+  margin: 0 0 8px;
+  font-size: 22px;
+}
+.card p{margin: 10px 0;}
+ul{margin:10px 0 0 18px; padding:0}
+li{margin:6px 0}
+.small{
+  color: var(--muted);
+  font-size: 14px;
+}
+hr{
+  border:0;
+  height:1px;
+  background: rgba(0,0,0,.12);
+  margin: 14px 0;
+}
+footer{
+  margin-top: 18px;
+  color: rgba(255,255,255,.7);
+  font-size: 13px;
+}
+a.inline{
+  color:#000;
+  text-decoration: underline;
+}
+
+  </style>
 </head>
 <body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="badge" aria-hidden="true"></div>
+        <div>
+          <h1>Bash Dash</h1>
+          <div class="small">Support • FAQs • Contact</div>
+        </div>
+      </div>
+      <nav>
+        <a href="./index.html">Support</a>
+        <a href="./privacy.html">Privacy</a>
+      </nav>
+    </header>
 
-<h1>Bash Dash – Support</h1>
+    <section class="card">
+      <h2>About the Game</h2>
+      <p>
+        Bash Dash is a fast-paced reflex runner. Stay alive by reacting quickly, collecting safe pickups,
+        and avoiding dangerous hazards.
+      </p>
+    </section>
 
-<h2>About the Game</h2>
-<p>
-Bash Dash is a minimalist, fast-paced reflex runner game. Players must react quickly,
-avoid dangerous hazards, and eat the correct pickups to stay alive.
-One wrong move ends the run, so timing and focus are key.
-</p>
+    <section class="card">
+      <h2>How to Play</h2>
+      <ul>
+        <li>Portrait mode gameplay.</li>
+        <li>Use touch controls to move and react.</li>
+        <li>Collect safe pickups to increase your score.</li>
+        <li>Avoid hazards like bombs, missiles, and spikes.</li>
+        <li>The run ends when you hit a hazard.</li>
+      </ul>
+      <hr />
+      <div class="small">
+        Tip: If your controls are different (tap/switch lane/swipe), update this section to match your final build.
+      </div>
+    </section>
 
-<h2>How to Play</h2>
-<ul>
-<li>Portrait mode gameplay.</li>
-<li>Use touch controls to move and react.</li>
-<li>Avoid hazards such as bombs, missiles, and spikes.</li>
-<li>Eat safe pickups to increase your score.</li>
-<li>The game ends when you hit a hazard.</li>
-</ul>
+    <section class="card">
+      <h2>FAQs</h2>
+      <p><strong>Why did my game end suddenly?</strong><br />
+        You collided with a hazard such as a bomb, missile, or spike.
+      </p>
+      <p><strong>Is Bash Dash playable offline?</strong><br />
+        Yes, the game can be played without an internet connection.
+      </p>
+      <p><strong>How do I restart the game?</strong><br />
+        Use the restart option on the game over screen.
+      </p>
+      <p><strong>Does the game save progress?</strong><br />
+        High scores are saved locally on your device.
+      </p>
+    </section>
 
-<h2>FAQs</h2>
-<p><strong>Why did my game end suddenly?</strong><br>
-You collided with a hazard such as a bomb, missile, or spike.</p>
+    <section class="card">
+      <h2>Contact Us</h2>
+      <p>
+        For support or feedback, email us at:<br />
+        <strong>languor_aircrew_9l@icloud.com</strong>
+      </p>
+    </section>
 
-<p><strong>Is Bash Dash playable offline?</strong><br>
-Yes, the game can be played without an internet connection.</p>
+    <footer>
+      © <span id="y"></span> Bash Dash • <a class="inline" href="./privacy.html">Privacy Policy</a>
+    </footer>
+  </div>
 
-<p><strong>How do I restart the game?</strong><br>
-Tap the restart option on the game over screen.</p>
-
-<p><strong>Does the game save progress?</strong><br>
-High scores are saved locally on your device.</p>
-
-<h2>Contact Us</h2>
-<p>
-For support or feedback, contact us at:<br>
-<strong>languor_aircrew_9l@icloud.com</strong>
-</p>
-
-<h2>Privacy Policy</h2>
-<p>
-Bash Dash does not collect, store, or share any personal user data.
-Gameplay data such as scores are stored locally on the device only.
-</p>
-
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
